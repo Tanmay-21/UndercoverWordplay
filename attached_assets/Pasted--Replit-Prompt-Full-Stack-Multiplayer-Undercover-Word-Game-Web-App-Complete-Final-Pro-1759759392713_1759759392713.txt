@@ -1,0 +1,166 @@
+## 🎮 Replit Prompt: Full-Stack Multiplayer “Undercover” Word Game Web App (Complete & Final)
+
+**Prompt:**
+
+> Build a real-time multiplayer web app for the social deduction game **“Undercover”** using **Flask + Flask-SocketIO** (or Node.js backend) and **HTML/CSS/JS** (React/Vue optional) frontend. The app features hidden roles, animated flipping word cards, turn-based descriptive clue input, real-time voting with changeable votes until lock, reconnection support, host management, player limits, and engaging animated UI.
+
+---
+
+### 🧠 Game Roles & Mechanics
+
+* **Civilians**: assigned the same word.
+* **Undercovers**: assigned a similar but different word.
+* **Mr. White**: assigned no word; knows their role internally but sees no word or role on their card.
+* Civilians and Undercovers do **not** know their own role during the game; only their word.
+* Roles for civilians and undercovers are revealed only upon elimination or at game end.
+* Mr. White’s role is **not visually revealed on their card** during the game—card remains face down like others.
+* Mr. White is the only player who internally knows their role.
+
+---
+
+### 🎴 Player Cards & Word Reveal Behavior
+
+* All players appear as **cards visible to everyone**, each showing:
+
+  * A shadow silhouette icon
+  * Player’s name below the silhouette
+* All cards start **face down**, hiding the word (or blank for Mr. White) behind an animated flipping card.
+* Players can click their own card to **flip** and reveal or hide the word.
+* Civilians and Undercovers see their assigned word only when flipped.
+* Mr. White’s card behaves identically — flipping reveals a blank (no word).
+* Other players see all cards face down with silhouette and name only, never words or roles.
+* Eliminated players’ cards visually dim/fade and their roles are revealed to all players.
+
+---
+
+### 👤 Player Card UI & Visuals
+
+* Cards visually indicate:
+
+  * Alive vs eliminated state (dim/faded for eliminated)
+  * Current describing turn with highlight/glow
+  * Voting selection with checkbox and tick animation
+* Responsive design suitable for desktop and mobile.
+
+---
+
+### 🔁 Game Flow & Phases
+
+1. **Lobby & Setup**:
+
+   * Players join rooms via code.
+   * Max **16 players per room**.
+   * Host inputs number of Undercovers and Mr. Whites.
+   * Players appear as cards.
+
+2. **Game Start**:
+
+   * Randomly assign roles and words.
+   * Players see face-down cards with word hidden.
+   * Mr. White knows their role internally but card shows no word or role.
+   * Civilians and Undercovers see their own word only on flipping their card.
+
+3. **Descriptive Turn Phase**:
+
+   * Turn order randomized among alive players.
+   * Ensure Mr. White’s turn is **at least after two other players**.
+   * On player’s turn, show a **“Mark Turn Done” button**.
+   * Player inputs one descriptive word, clicks done to advance turn.
+   * Turns proceed sequentially.
+
+4. **Voting Phase**:
+
+   * Players vote to eliminate one player.
+   * Votes can be changed freely **until all alive players have voted**.
+   * After all votes are cast, votes lock simultaneously.
+   * Show voting visually with checkboxes and ticks.
+   * Animate elimination (fade/shrink/flip).
+   * Reveal eliminated player’s role to all.
+
+5. **Mr. White Guess**:
+
+   * If Mr. White is eliminated, allow one guess of the civilian word.
+   * Correct guess leads to instant Mr. White win.
+
+6. **Win Conditions**:
+
+   * Civilians win if all Undercovers and Mr. White are eliminated.
+   * Undercovers win if they outnumber civilians.
+   * Mr. White wins by correct guess or if only Mr. White and one civilian remain.
+   * Mr. White + Undercovers win if they together outnumber civilians.
+
+7. **Game End**:
+
+   * Show animated **game over screen** and final **leaderboard** with all players, roles revealed, and scores.
+   * Leaderboard appears **only at game end**, not between rounds.
+
+---
+
+### 🏆 Leaderboard & Scoring
+
+* Points awarded at game end:
+
+  * Civilians: +2 points if civilians win.
+  * Undercovers: +10 points if undercovers win.
+  * Mr. White: +6 points if Mr. White wins.
+* Leaderboard sorted by total points, with winners highlighted.
+
+---
+
+### 🧑‍⚖️ Host & Player Controls
+
+* Host sets game parameters and starts the game.
+* If host leaves, prompt remaining players to assign a new host.
+* Players can exit anytime using an **Exit Room** button.
+* Enforce max **16 players** per room.
+
+---
+
+### 🔁 Reconnection & Persistence
+
+* Each player assigned unique `player_id` stored locally.
+* On disconnect/reconnect, restore:
+
+  * Role, word, alive status, votes, turn progress, and scores.
+* Prevent duplicate simultaneous logins from the same player.
+
+---
+
+### 📡 Real-Time Sync & Architecture
+
+* Use WebSockets to sync:
+
+  * Player joins, leaves, reconnects
+  * Turn progression and descriptive word submission
+  * Voting status, vote locking after all votes cast
+  * Player elimination with animations
+  * Game end and final leaderboard
+
+---
+
+### 🎨 UI & Animation Summary
+
+* Player cards with silhouette and name.
+* All cards start face down with flipping animation for word reveal/hide.
+* Mr. White’s card visually identical to others (face down, blank on flip).
+* “Mark Turn Done” button to submit description and move turns.
+* Voting with checkboxes and tick animations.
+* Animated elimination (fade/shrink/flip).
+* Animated game end screen and leaderboard.
+* Responsive and clean UI.
+
+---
+
+### ✅ Deliverable
+
+A polished, full-featured multiplayer Undercover web app that:
+
+* Handles hidden roles with correct internal role knowledge.
+* Uses animated flipping cards to reveal/hide words only (no role reveal during game).
+* Supports turn-based descriptive input with explicit done marking.
+* Allows real-time voting with vote changes until all votes are locked.
+* Handles Mr. White guessing mechanic on elimination.
+* Provides animated player elimination and game-ending sequences.
+* Supports host failover, player reconnection preserving game state.
+* Limits max 16 players per room.
+* Shows final leaderboard only at game end.
